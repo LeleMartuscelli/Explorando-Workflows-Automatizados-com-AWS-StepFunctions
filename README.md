@@ -38,7 +38,7 @@
       </tr>
       <tr>
         <td>Task State (Estado de Tarefa)</td>
-        <td>Estado que executa tarefa — invoca função, serviço, ou outro endpoint.}</td>
+        <td>Estado que executa tarefa — invoca função, serviço, ou outro endpoint.</td>
       </tr>
       <tr>
         <td>Flow/Controle States (Choice, Wait, Parallel, Map)</td>
@@ -70,7 +70,7 @@
   <h2>Como funciona (em ordem de execução)</h2>
   <ol>
     <li>Você define uma state machine usando Amazon States Language ou ferramenta visual.</li>
-    <li>Você envia uma entrada (input) em JSON para a state machine — este será o dado inicial para o primeiro estado.</li>
+    <li>Você envia uma entrada (input) em JSON para a state machine, este será o dado inicial para o primeiro estado.</li>
     <li>A execução é iniciada; o serviço passa o input para o estado inicial.</li>
     <li>Cada estado executa sua lógica:
       <ul>
@@ -83,7 +83,7 @@
     <li>Após execução de cada estado, o serviço verifica o campo “Next” ou “End” para decidir o próximo estado ou término.</li>
     <li>Durante a execução, o input/output de cada estado pode ser transformado ou filtrado usando campos como InputPath, ResultPath, OutputPath ou via JSONata.</li>
     <li>Se ocorrer erro, o estado pode ter definições de Retry ou Catch para tratar falha ou timeout.</li>
-    <li>A execução continua até atingir um estado terminal — um estado com “End = true”, ou tipo “Succeed” ou “Fail”.</li>
+    <li>A execução continua até atingir um estado terminal, um estado com “End = true”, ou tipo “Succeed” ou “Fail”.</li>
     <li>Ao término, a máquina retorna um resultado em JSON, e o histórico da execução (estados, entradas/saídas, falhas) fica disponível para monitoramento.</li>
   </ol>
 
@@ -108,7 +108,7 @@
     <li>Você precisa aprender a linguagem de definição de estados da AWS (Amazon States Language) para definir os workflows.</li>
     <li>Pode haver custos maiores se o número de transições entre estados for muito alto, ou se for um processo extremamente simples que talvez não precise de toda essa orquestração.</li>
     <li>Há limites (ex: tamanho de payload, número de transições, etc) que podem afetar em cenários muito grandes ou específicos.</li>
-    <li>Dependência da AWS (vendor-lock-in) — se você mudar para outro provedor cloud, terá que reavaliar.</li>
+    <li>Dependência da AWS (vendor-lock-in) se você mudar para outro provedor cloud, terá que reavaliar.</li>
   </ul>
 
 </body>
